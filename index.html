@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Wanderlust Travel Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-globe-americas"></i>
+                <span>Wanderlust</span>
+            </div>
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#holidays" class="nav-link"><i class="fas fa-calendar-alt"></i> Holidays</a>
+                <a href="#events" class="nav-link"><i class="fas fa-ticket-alt"></i> Events</a>
+                <a href="#weather" class="nav-link"><i class="fas fa-cloud-sun"></i> Weather</a>
+                <a href="#plans" class="nav-link"><i class="fas fa-bookmark"></i> My Plans</a>
+                <a href="#currency" class="nav-link"><i class="fas fa-money-bill-wave"></i> Currency</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Dashboard View (Default) -->
+        <section id="dashboard-view" class="view active">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-compass"></i> Dashboard</h1>
+                <p class="subtitle">Welcome back! Ready to plan your next adventure?</p>
+                <div class="stats-bar">
+                    <div class="current-time" id="current-time">Loading...</div>
+                    <div class="stats">
+                        <span class="stat"><i class="fas fa-flag"></i> <span id="countries-count">90+</span> Countries</span>
+                        <span class="stat"><i class="fas fa-calendar"></i> <span id="holidays-count">16</span> Holidays</span>
+                        <span class="stat"><i class="fas fa-ticket-alt"></i> <span id="events-count">500+</span> Events</span>
+                        <span class="stat"><i class="fas fa-bookmark"></i> <span id="plans-count">0</span> Plans</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Destination Selector -->
+                <div class="card selector-card">
+                    <h2><i class="fas fa-map-marker-alt"></i> Select Your Destination</h2>
+                    <p class="card-subtitle">Choose a country to explore holidays, events, weather, and more</p>
+                    
+                    <div class="selectors">
+                        <div class="select-group">
+                            <label for="country-select"><i class="fas fa-globe"></i> Country</label>
+                            <select id="country-select" class="select-input">
+                                <option value="">Select Country</option>
+                                <!-- Countries will be loaded here -->
+                            </select>
+                        </div>
+                        
+                        <div class="select-group">
+                            <label for="city-select"><i class="fas fa-city"></i> City</label>
+                            <select id="city-select" class="select-input" disabled>
+                                <option value="">Select a country first</option>
+                            </select>
+                        </div>
+                        
+                        <div class="select-group">
+                            <label for="year-select"><i class="fas fa-calendar"></i> Year</label>
+                            <select id="year-select" class="select-input">
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028" selected>2028</option>
+                            </select>
+                        </div>
+                        
+                        <button id="load-data-btn" class="btn-primary" disabled>
+                            <i class="fas fa-search"></i> Explore Destination
+                        </button>
+                    </div>
+                    
+                    <div class="country-flag" id="country-flag">
+                        <!-- Flag will appear here -->
+                    </div>
+                </div>
+
+                <!-- Country Information -->
+                <div class="card info-card">
+                    <h2><i class="fas fa-info-circle"></i> Country Information</h2>
+                    <div id="country-info" class="country-info">
+                        <p class="empty-state">Select a country to view detailed information</p>
+                    </div>
+                </div>
+
+                <!-- Quick Stats Cards -->
+                <div class="cards-grid">
+                    <div class="card stat-card">
+                        <div class="card-icon holiday">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Public Holidays</h3>
+                        <p class="stat-value" id="holiday-stat">0</p>
+                        <p class="stat-label">This Year</p>
+                        <a href="#holidays" class="card-link">View all <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="card stat-card">
+                        <div class="card-icon event">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <h3>Upcoming Events</h3>
+                        <p class="stat-value" id="event-stat">0</p>
+                        <p class="stat-label">In selected city</p>
+                        <a href="#events" class="card-link">Discover <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="card stat-card">
+                        <div class="card-icon weather">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <h3>Current Weather</h3>
+                        <p class="stat-value" id="weather-stat">--°C</p>
+                        <p class="stat-label" id="weather-location">--</p>
+                        <a href="#weather" class="card-link">Forecast <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="card stat-card">
+                        <div class="card-icon currency">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3>Currency</h3>
+                        <p class="stat-value" id="currency-stat">--</p>
+                        <p class="stat-label" id="currency-label">Local currency</p>
+                        <a href="#currency" class="card-link">Convert <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Holidays View -->
+        <section id="holidays-view" class="view">
+            <div class="view-header">
+                <h1><i class="fas fa-calendar-alt"></i> Public Holidays Explorer</h1>
+                <p>Browse public holidays for any country and plan your trips around them</p>
+            </div>
+            <div id="holidays-content" class="view-content">
+                <div class="empty-state">
+                    <i class="fas fa-flag"></i>
+                    <h3>No Country Selected</h3>
+                    <p>Select a country from the dashboard to explore public holidays</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events View -->
+        <section id="events-view" class="view">
+            <div class="view-header">
+                <h1><i class="fas fa-ticket-alt"></i> Events Explorer</h1>
+                <p>Discover concerts, sports, theatre and more in cities worldwide</p>
+            </div>
+            <div id="events-content" class="view-content">
+                <div class="empty-state">
+                    <i class="fas fa-city"></i>
+                    <h3>No City Selected</h3>
+                    <p>Select a country and city from the dashboard to discover events</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weather View -->
+        <section id="weather-view" class="view">
+            <div class="view-header">
+                <h1><i class="fas fa-cloud-sun"></i> Weather Forecast</h1>
+                <p>Check 7-day weather forecasts for cities around the world</p>
+            </div>
+            <div id="weather-content" class="view-content">
+                <div class="empty-state">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>No City Selected</h3>
+                    <p>Select a country and city from the dashboard to see the weather forecast</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Plans View -->
+        <section id="plans-view" class="view">
+            <div class="view-header">
+                <h1><i class="fas fa-bookmark"></i> My Saved Plans</h1>
+                <p>Your saved holidays, events, and trip ideas all in one place</p>
+            </div>
+            <div id="plans-content" class="view-content">
+                <div class="empty-state">
+                    <i class="fas fa-bookmark"></i>
+                    <h3>No Saved Plans Yet</h3>
+                    <p>Start exploring and save holidays, events, or long weekends you like!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Currency View -->
+        <section id="currency-view" class="view">
+            <div class="view-header">
+                <h1><i class="fas fa-money-bill-wave"></i> Currency Converter</h1>
+                <p>Convert between currencies with live exchange rates - essential for travel planning</p>
+            </div>
+            <div id="currency-content" class="view-content">
+                <div class="currency-container">
+                    <div class="converter-card">
+                        <h3><i class="fas fa-exchange-alt"></i> Quick Convert</h3>
+                        <div class="converter-form">
+                            <div class="currency-input">
+                                <input type="number" id="amount-from" value="100" placeholder="Amount">
+                                <select id="currency-from" class="currency-select">
+                                    <option value="USD">USD - US Dollar</option>
+                                    <option value="EUR">EUR - Euro</option>
+                                    <option value="GBP">GBP - British Pound</option>
+                                    <option value="EGP">EGP - Egyptian Pound</option>
+                                    <option value="AED">AED - UAE Dirham</option>
+                                </select>
+                            </div>
+                            
+                            <div class="swap-button">
+                                <button id="swap-currencies" class="btn-icon">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="currency-input">
+                                <input type="number" id="amount-to" placeholder="Result" readonly>
+                                <select id="currency-to" class="currency-select">
+                                    <option value="EUR">EUR - Euro</option>
+                                    <option value="USD">USD - US Dollar</option>
+                                    <option value="GBP">GBP - British Pound</option>
+                                    <option value="EGP">EGP - Egyptian Pound</option>
+                                    <option value="AED" selected>AED - UAE Dirham</option>
+                                </select>
+                            </div>
+                            
+                            <button id="convert-btn" class="btn-primary">
+                                <i class="fas fa-sync-alt"></i> Convert
+                            </button>
+                        </div>
+                        
+                        <div class="conversion-result">
+                            <p id="conversion-text">100 USD = -- EUR</p>
+                            <p class="rate-info" id="rate-info">Exchange rates update in real-time</p>
+                        </div>
+                    </div>
+                    
+                    <div class="popular-currencies">
+                        <h4>Popular Currencies</h4>
+                        <div class="currency-grid" id="popular-currencies">
+                            <!-- Popular currencies will load here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-compass fa-spin"></i>
+            <p>Loading travel data...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
